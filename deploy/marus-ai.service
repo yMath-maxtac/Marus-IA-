@@ -1,0 +1,29 @@
+[Unit]
+Description=Marus AI - fila de tarefas
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/marus-ai
+EnvironmentFile=/etc/marus-ai.env
+Environment=MARUS_DATA_DIR=/var/lib/marus-ai
+ExecStart=/usr/bin/env node iniciar.mjs
+Restart=on-failure
+RestartSec=10
+DynamicUser=yes
+StateDirectory=marus-ai
+StateDirectoryMode=0700
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!package.json
+!iniciar.mjs
+!LICENSE
+!src/
+!src/*.mjs
+!web/
+!web/*.js
+!web/*.html
+!web/*.css
+!web/*.png
+!web/NOTICE.txt
+.env*
+**/.env*
+**/*.sqlite*
+**/.marus
